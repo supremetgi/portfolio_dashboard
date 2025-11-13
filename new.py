@@ -115,11 +115,15 @@ if not df.empty:
     total_profit = total_value - total_cost
     profit_percent = (total_profit / total_cost * 100) if total_cost > 0 else 0
 
-    st.metric(
-        label="💰 Total Portfolio P/L",
-        value=f"{total_profit:,.2f}",
+    # --- Display key metrics ---
+    col1, col2, col3 = st.columns(3)
+    col1.metric("💸 Total Invested", f"{total_cost:,.2f}")
+    col2.metric("💰 Current Value", f"{total_value:,.2f}")
+    col3.metric(
+        "📈 Total P/L",
+        f"{total_profit:,.2f}",
         delta=f"{profit_percent:.2f}%",
-        delta_color="normal" if total_profit >= 0 else "inverse",
+        delta_color="normal" if total_profit >= 0 else "inverse"
     )
 
 # --- Charts Section ---
